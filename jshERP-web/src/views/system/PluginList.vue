@@ -132,16 +132,8 @@
           }
         ],
         url: {
-          list: "/plugin/list",
-          delete: "/plugin/delete",
-          deleteBatch: "/plugin/deleteBatch",
-          importJarUrl: "/plugin/uploadInstallPluginJar",
+          list: "/plugin/list"
         }
-      }
-    },
-    computed: {
-      importUrl: function () {
-        return `${window._CONFIG['domianURL']}${this.url.importJarUrl}`;
       }
     },
     methods: {
