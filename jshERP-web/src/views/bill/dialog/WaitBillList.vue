@@ -231,7 +231,7 @@
         } else {
           if(this.selectedDetailRowKeys.length) {
             this.getSelectBillDetailRows()
-            this.$emit('ok', this.selectBillDetailRows, this.linkNumber, this.remark)
+            this.$emit('ok', this.selectBillDetailRows, this.linkNumber, this.organId, this.remark)
             this.close()
           } else {
             this.$message.warning('抱歉，请选择单据明细！')

@@ -323,7 +323,7 @@
         this.$refs.waitBillList.show('出库', '销售,采购退货', "1,3")
         this.$refs.waitBillList.title = "请选择销售出库或采购退货"
       },
-      waitBillListOk(selectBillDetailRows, linkNumber, remark) {
+      waitBillListOk(selectBillDetailRows, linkNumber, organId, remark) {
         this.rowCanEdit = false
         this.materialTable.columns[1].type = FormTypes.normal
         this.changeFormTypes(this.materialTable.columns, 'preNumber', 1)
@@ -345,6 +345,7 @@
           this.$nextTick(() => {
             this.form.setFieldsValue({
               'linkNumber': linkNumber,
+              'organId': organId,
               'remark': remark
             })
           })

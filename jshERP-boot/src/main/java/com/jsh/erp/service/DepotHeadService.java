@@ -1945,7 +1945,6 @@ public class DepotHeadService {
             depotHead.setTotalPrice(BigDecimal.ZERO);
             depotHead.setDiscountLastMoney(BigDecimal.ZERO);
             depotHead.setCreator(userInfo==null?null:userInfo.getId());
-            depotHead.setOrganId(null);
             depotHead.setAccountId(null);
             depotHead.setAccountIdList(null);
             depotHead.setAccountMoneyList(null);
