@@ -23,17 +23,6 @@
             </a-row>
           </a-form>
         </div>
-        <!-- 操作按钮区域 -->
-        <div class="table-operator"  style="margin-top: 5px">
-          <a-upload name="file" :showUploadList="false" :multiple="false" :headers="tokenHeader" :action="importUrl" @change="handleImportJar">
-            <a-popover title="导入注意点">
-              <template slot="content">
-                <p>请选择需要导入的插件jar包</p>
-              </template>
-              <a-button type="primary" icon="import">上传插件包</a-button>
-            </a-popover>
-          </a-upload>
-        </div>
         <!-- table区域-begin -->
         <div>
           <a-table
@@ -47,21 +36,6 @@
             :scroll="scroll"
             :loading="loading"
             @change="handleTableChange">
-            <span slot="action" slot-scope="text, record">
-              <a @click="uploadTemplate(record)" >上传页面</a>
-              <a-divider type="vertical" />
-              <a-popconfirm title="确定要开启该插件吗?" @confirm="() => startPlugin(record.pluginDescriptor.pluginId)">
-                <a>开启</a>
-              </a-popconfirm>
-              <a-divider type="vertical" />
-              <a-popconfirm title="确定要停止该插件吗?" @confirm="() => stopPlugin(record.pluginDescriptor.pluginId)">
-                <a>停止</a>
-              </a-popconfirm>
-              <a-divider type="vertical" />
-              <a-popconfirm title="确定要卸载该插件吗?" @confirm="() => uninstallPlugin(record.pluginDescriptor.pluginId)">
-                <a>卸载</a>
-              </a-popconfirm>
-            </span>
             <span slot="linkInfo" slot-scope="text, record">
               <a :href="linkUrl(record)" target='_blank' :title="linkUrl(record)">{{linkUrl(record)}}</a>
             </span>
@@ -117,13 +91,6 @@
             customRender:function (t,r,index) {
               return parseInt(index)+1;
             }
-          },
-          {
-            title: '操作',
-            dataIndex: 'action',
-            width: 200,
-            align:"center",
-            scopedSlots: { customRender: 'action' },
           },
           {title: '名称', dataIndex: '', width: 120,
             customRender:function (t,r,index) {
@@ -208,50 +175,6 @@
           return arr[1]
         } else {
           return ''
-        }
-      },
-      uploadTemplate(record) {
-        var rootPath = record.path.substring(0, record.path.indexOf("plugins"));
-        this.$message.info('请将页面上传到服务器目录：' + " /前端根目录/plugins/");
-      },
-      startPlugin(pluginId) {
-        postAction('/plugin/start/' + pluginId).then((res)=>{
-          if(res && res.code == 200) {
-            this.loadData();
-          }
-        })
-      },
-      stopPlugin(pluginId) {
-        postAction('/plugin/stop/' + pluginId).then((res)=>{
-          if(res && res.code == 200) {
-            this.loadData();
-          }
-        })
-      },
-      uninstallPlugin(pluginId) {
-        postAction('/plugin/uninstall/' + pluginId).then((res)=>{
-          if(res && res.code == 200) {
-            this.loadData();
-          }
-        })
-      },
-      handleImportJar(info){
-        if (info.file.status !== 'uploading') {
-          console.log(info.file, info.fileList);
-        }
-        if (info.file.status === 'done') {
-          if (info.file.response) {
-            if (info.file.response.code === 200) {
-              this.$message.success(info.file.response.data)
-              this.loadData()
-            } else {
-              this.$message.error(info.file.response.data)
-            }
-          } else {
-            this.$message.error(info.file.response.data);
-          }
-        } else if (info.file.status === 'error') {
-          this.$message.error(`文件上传失败: ${info.file.msg} `);
         }
       }
     }
