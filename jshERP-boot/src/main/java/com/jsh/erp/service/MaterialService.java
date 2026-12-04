@@ -705,8 +705,8 @@ public class MaterialService {
                     throw new BusinessRunTimeException(ExceptionConstants.MATERIAL_BARCODE_LENGTH_ERROR_CODE,
                             String.format(ExceptionConstants.MATERIAL_BARCODE_LENGTH_ERROR_MSG, manyBarCode));
                 }
-                //批量校验excel中有无重复商品，是指名称、规格、型号、颜色、单位、多属性
-                batchCheckExistMaterialListByParam(mList, name, standard, model, color, unit, sku);
+                //批量校验excel中有无重复商品，是指名称、规格、型号、颜色、制造商、单位、多属性
+                batchCheckExistMaterialListByParam(mList, name, standard, model, color, mfrs, unit, sku);
                 //批量校验excel中有无重复条码（1-文档自身校验，2-和数据库里面的商品校验）
                 batchCheckExistBarCodeByParam(mList, barCode, manyBarCode);
                 JSONObject materialExObj = new JSONObject();
@@ -775,7 +775,7 @@ public class MaterialService {
                 Long mId = 0L;
                 //判断该商品是否存在，如果不存在就新增，如果存在就更新
                 String basicBarCode = getBasicBarCode(m);
-                List<Material> materials = getMaterialListByParam(m.getName(),m.getStandard(),m.getModel(),m.getColor(),m.getUnit(),m.getUnitId(), basicBarCode);
+                List<Material> materials = getMaterialListByParam(m.getName(),m.getStandard(),m.getModel(),m.getColor(),m.getMfrs(),m.getUnit(),m.getUnitId(), basicBarCode);
                 if(materials.size() == 0) {
                     materialMapperEx.insertSelectiveEx(m);
                     mId = m.getId();
@@ -938,11 +938,11 @@ public class MaterialService {
     }
 
     /**
-     * 批量校验excel中有无重复商品，是指名称、规格、型号、颜色、单位
+     * 批量校验excel中有无重复商品，是指名称、规格、型号、颜色、制造商、单位
      * @param mList
      */
     public void batchCheckExistMaterialListByParam(List<MaterialWithInitStock> mList, String name, String standard,
-                                                   String model, String color, String unit, String sku) {
+                                                   String model, String color, String mfrs, String unit, String sku) {
         for(MaterialWithInitStock material: mList){
             String materialSku = "";
             JSONObject materialExObj = material.getMaterialExObj();
@@ -956,9 +956,10 @@ public class MaterialService {
                     standard.equals(material.getStandard()) &&
                     model.equals(material.getModel()) &&
                     color.equals(material.getColor()) &&
+                    mfrs.equals(material.getMfrs()) &&
                     unit.equals(material.getUnit()) &&
                     sku.equals(materialSku)) {
-                String info = name + "-" + standard + "-" + model + "-" + color + "-" + unit + "-" + sku;
+                String info = name + "-" + standard + "-" + model + "-" + color + "-" + mfrs + "-" + unit + "-" + sku;
                 throw new BusinessRunTimeException(ExceptionConstants.MATERIAL_EXCEL_IMPORT_EXIST_CODE,
                         String.format(ExceptionConstants.MATERIAL_EXCEL_IMPORT_EXIST_MSG, info));
             }
@@ -1073,7 +1074,7 @@ public class MaterialService {
      * @param unitId
      * @return
      */
-    private List<Material> getMaterialListByParam(String name, String standard, String model, String color, String unit, Long unitId, String basicBarCode) throws Exception {
+    private List<Material> getMaterialListByParam(String name, String standard, String model, String color, String mfrs, String unit, Long unitId, String basicBarCode) throws Exception {
         List<Material> list = new ArrayList<>();
         MaterialExample example = new MaterialExample();
         MaterialExample.Criteria criteria = example.createCriteria();
@@ -1086,6 +1087,9 @@ public class MaterialService {
         }
         if (StringUtil.isNotEmpty(standard)) {
             criteria.andStandardEqualTo(standard);
+        }
+        if (StringUtil.isNotEmpty(mfrs)) {
+            criteria.andMfrsEqualTo(mfrs);
         }
         if (StringUtil.isNotEmpty(unit)) {
             criteria.andUnitEqualTo(unit);
