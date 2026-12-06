@@ -54,7 +54,7 @@
         confirmLoading: false,
         form: this.$form.createForm(this),
         url: {
-          cusList: "/supplier/getAllCustomer",
+          cusList: "/supplier/getAllEnabledCustomer",
           selectedList: "/supplier/getUserCustomerValue",
         }
       }

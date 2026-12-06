@@ -30,6 +30,8 @@ public interface SupplierMapperEx {
             @Param("supplier") String supplier,
             @Param("type") String type);
 
+    List<SupplierSimple> getAllEnabledCustomer();
+
     List<SupplierSimple> getAllCustomer();
 
     List<Supplier> findByTypeAndKey(

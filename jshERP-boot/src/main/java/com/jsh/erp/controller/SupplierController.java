@@ -318,17 +318,17 @@ public class SupplierController extends BaseController {
     }
 
     /**
-     * 获取全部客户信息
+     * 获取全部启用的客户信息
      * @param search
      * @param request
      * @return
      * @throws Exception
      */
-    @GetMapping(value = "/getAllCustomer")
-    @ApiOperation(value = "获取全部客户信息")
-    public TableDataInfo getAllCustomer(@RequestParam(value = Constants.SEARCH, required = false) String search,
+    @GetMapping(value = "/getAllEnabledCustomer")
+    @ApiOperation(value = "获取全部启用的客户信息")
+    public TableDataInfo getAllEnabledCustomer(@RequestParam(value = Constants.SEARCH, required = false) String search,
                                         HttpServletRequest request)throws Exception {
-        List<SupplierSimple> list = supplierService.getAllCustomer();
+        List<SupplierSimple> list = supplierService.getAllEnabledCustomer();
         return getDataTable(list);
     }
 

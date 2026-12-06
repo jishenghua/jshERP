@@ -717,6 +717,10 @@ public class SupplierService {
         return res;
     }
 
+    public List<SupplierSimple> getAllEnabledCustomer() {
+        return supplierMapperEx.getAllEnabledCustomer();
+    }
+
     public List<SupplierSimple> getAllCustomer() {
         return supplierMapperEx.getAllCustomer();
     }
