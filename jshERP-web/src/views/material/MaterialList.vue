@@ -326,7 +326,7 @@
           {title: '基础重量', dataIndex: 'weight', width: 80},
           {title: '保质期', dataIndex: 'expiryNum', width: 60},
           {title: '制造商', dataIndex: 'mfrs', width: 120, ellipsis:true},
-          {title: '初始库存', dataIndex: 'initialStock', width: 80,
+          {title: '期初库存', dataIndex: 'initialStock', width: 80,
             scopedSlots: { customRender: 'customRenderInitialStock' }
           },
           {title: '库存', dataIndex: 'stock', width: 80,
@@ -336,6 +336,7 @@
           {title: '零售价', dataIndex: 'commodityDecimal', width: 80},
           {title: '销售价', dataIndex: 'wholesaleDecimal', width: 80},
           {title: '最低售价', dataIndex: 'lowDecimal', width: 80},
+          {title: '期初成本价', dataIndex: 'initialCostPrice', width: 80},
           {title: '仓位货架', dataIndex: 'position', width: 80},
           {title: '备注', dataIndex: 'remark', width: 80},
           {title: '状态', dataIndex: 'enabled', align: "center", width: 60,

@@ -108,6 +108,7 @@ public class MaterialExtendController {
                     item.put("commodityDecimal", md.getCommodityDecimal());
                     item.put("wholesaleDecimal", md.getWholesaleDecimal());
                     item.put("lowDecimal", md.getLowDecimal());
+                    item.put("initialCostPrice", md.getInitialCostPrice());
                     dataArray.add(item);
                 }
             }

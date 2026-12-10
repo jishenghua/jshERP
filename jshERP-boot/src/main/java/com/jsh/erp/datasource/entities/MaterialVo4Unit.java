@@ -22,6 +22,8 @@ public class MaterialVo4Unit extends Material{
 
     private BigDecimal lowDecimal;
 
+    private BigDecimal initialCostPrice;
+
     private BigDecimal billPrice;
 
     private String mBarCode;
@@ -136,6 +138,14 @@ public class MaterialVo4Unit extends Material{
 
     public void setLowDecimal(BigDecimal lowDecimal) {
         this.lowDecimal = lowDecimal;
+    }
+
+    public BigDecimal getInitialCostPrice() {
+        return initialCostPrice;
+    }
+
+    public void setInitialCostPrice(BigDecimal initialCostPrice) {
+        this.initialCostPrice = initialCostPrice;
     }
 
     public BigDecimal getBillPrice() {

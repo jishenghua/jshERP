@@ -239,7 +239,7 @@
           {title: '成本价', dataIndex: 'purchaseDecimal', sorter: (a, b) => a.purchaseDecimal - b.purchaseDecimal, width: 60,
             scopedSlots: { customRender: 'customRenderPurchaseDecimal' }
           },
-          {title: '初始库存', dataIndex: 'initialStock', width: 60},
+          {title: '期初库存', dataIndex: 'initialStock', width: 60},
           {title: '库存', dataIndex: 'currentStock', sorter: (a, b) => a.currentStock - b.currentStock, width: 60,
             scopedSlots: { customRender: 'customRenderStock' }
           },

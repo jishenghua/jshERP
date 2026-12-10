@@ -229,6 +229,7 @@
                   <a-button style="margin-left: 8px" @click="batchSetPrice('commodity')">零售价-批量</a-button>
                   <a-button style="margin-left: 8px" @click="batchSetPrice('wholesale')">销售价-批量</a-button>
                   <a-button style="margin-left: 8px" @click="batchSetPrice('low')">最低售价-批量</a-button>
+                  <a-button style="margin-left: 8px" @click="batchSetPrice('initialCost')">最低售价-批量</a-button>
                 </template>
               </j-editable-table>
               <!-- 表单区域 -->
@@ -389,6 +390,9 @@
             },
             {
               title: '最低售价', key: 'lowDecimal', width: '9%', type: FormTypes.inputNumber, defaultValue: '', placeholder: '请输入${title}'
+            },
+            {
+              title: '期初成本价', key: 'initialCostPrice', width: '9%', type: FormTypes.inputNumber, defaultValue: '', placeholder: '请输入${title}'
             }
           ]
         },
@@ -1035,6 +1039,7 @@
               let commodityDecimal = ''
               let wholesaleDecimal = ''
               let lowDecimal = ''
+              let initialCostPrice = ''
               for (let j = 0; j < this.meOldDataSource.length; j++) {
                 if(barCodeSku[i] === this.meOldDataSource[j].sku) {
                   currentBarCode = this.meOldDataSource[j].barCode
@@ -1043,13 +1048,14 @@
                   commodityDecimal = this.meOldDataSource[j].commodityDecimal
                   wholesaleDecimal = this.meOldDataSource[j].wholesaleDecimal
                   lowDecimal = this.meOldDataSource[j].lowDecimal
+                  initialCostPrice = this.meOldDataSource[j].initialCostPrice
                 }
               }
               if(currentBarCode) {
                 //此时说明该sku之前就存在
                 meTableData.push({id: currentId, barCode: currentBarCode, commodityUnit: unit, sku: barCodeSku[i],
                   purchaseDecimal: purchaseDecimal, commodityDecimal: commodityDecimal,
-                  wholesaleDecimal: wholesaleDecimal, lowDecimal: lowDecimal})
+                  wholesaleDecimal: wholesaleDecimal, lowDecimal: lowDecimal, initialCostPrice: initialCostPrice})
               } else {
                 k = k+1
                 currentBarCode = addBigNumbers(maxBarCode, k)
@@ -1099,6 +1105,7 @@
           case "commodityDecimal":
           case "wholesaleDecimal":
           case "lowDecimal":
+          case "initialCostPrice":
             this.changeDecimalByValue(row)
             break;
         }
@@ -1124,31 +1131,35 @@
         }
         if(row.commodityUnit === basicUnit) {
           this.$refs.editableMeTable.getValues((error, values) => {
-            let mArr = values, basicPurchaseDecimal='', basicCommodityDecimal='', basicWholesaleDecimal='', basicLowDecimal=''
+            let mArr = values, basicPurchaseDecimal='', basicCommodityDecimal='', basicWholesaleDecimal='', basicLowDecimal='', basicInitialCostPrice=''
             for (let i = 0; i < mArr.length; i++) {
               let mInfo = mArr[i]
               if(i===0) {
                 basicPurchaseDecimal = mInfo.purchaseDecimal
                 basicCommodityDecimal = mInfo.commodityDecimal
                 basicWholesaleDecimal = mInfo.wholesaleDecimal
-                basicLowDecimal = mInfo.lowDecimal
+                basicLowDecimal = mInfo.lowDecimal,
+                basicInitialCostPrice = mInfo.initialCostPrice
               } else {
                 //副单位进行换算
                 if(basicPurchaseDecimal) { mInfo.purchaseDecimal = (basicPurchaseDecimal*ratio).toFixed(2)}
                 if(basicCommodityDecimal) { mInfo.commodityDecimal = (basicCommodityDecimal*ratio).toFixed(2)}
                 if(basicWholesaleDecimal) { mInfo.wholesaleDecimal = (basicWholesaleDecimal*ratio).toFixed(2)}
                 if(basicLowDecimal) { mInfo.lowDecimal = (basicLowDecimal*ratio).toFixed(2)}
+                if(basicInitialCostPrice) { mInfo.initialCostPrice = (basicInitialCostPrice*ratio).toFixed(2)}
                 if(otherUnitTwo && i===2) {
                   if(basicPurchaseDecimal) { mInfo.purchaseDecimal = (basicPurchaseDecimal*ratioTwo).toFixed(2)}
                   if(basicCommodityDecimal) { mInfo.commodityDecimal = (basicCommodityDecimal*ratioTwo).toFixed(2)}
                   if(basicWholesaleDecimal) { mInfo.wholesaleDecimal = (basicWholesaleDecimal*ratioTwo).toFixed(2)}
                   if(basicLowDecimal) { mInfo.lowDecimal = (basicLowDecimal*ratioTwo).toFixed(2)}
+                  if(basicInitialCostPrice) { mInfo.initialCostPrice = (basicInitialCostPrice*ratioTwo).toFixed(2)}
                 }
                 if(otherUnitThree && i===3) {
                   if(basicPurchaseDecimal) { mInfo.purchaseDecimal = (basicPurchaseDecimal*ratioThree).toFixed(2)}
                   if(basicCommodityDecimal) { mInfo.commodityDecimal = (basicCommodityDecimal*ratioThree).toFixed(2)}
                   if(basicWholesaleDecimal) { mInfo.wholesaleDecimal = (basicWholesaleDecimal*ratioThree).toFixed(2)}
                   if(basicLowDecimal) { mInfo.lowDecimal = (basicLowDecimal*ratioThree).toFixed(2)}
+                  if(basicInitialCostPrice) { mInfo.initialCostPrice = (basicInitialCostPrice*ratioThree).toFixed(2)}
                 }
               }
             }
@@ -1177,7 +1188,7 @@
           for (let i = 0; i < arr.length; i++) {
             let meInfo = {barCode: arr[i].barCode, commodityUnit: arr[i].commodityUnit, sku: arr[i].sku,
               purchaseDecimal: arr[i].purchaseDecimal, commodityDecimal: arr[i].commodityDecimal,
-              wholesaleDecimal: arr[i].wholesaleDecimal, lowDecimal: arr[i].lowDecimal}
+              wholesaleDecimal: arr[i].wholesaleDecimal, lowDecimal: arr[i].lowDecimal, initialCostPrice: arr[i].initialCostPrice}
             if(batchType === 'purchase') {
               meInfo.purchaseDecimal = price-0
             } else if(batchType === 'commodity') {
@@ -1186,6 +1197,8 @@
               meInfo.wholesaleDecimal = price-0
             } else if(batchType === 'low') {
               meInfo.lowDecimal = price-0
+            } else if(batchType === 'initialCost') {
+              meInfo.initialCostPrice = price-0
             }
             if(arr[i].id) {
               meInfo.id = arr[i].id
@@ -1284,7 +1297,7 @@
           }
         }
         this.$refs.editableMeTable.getValues((error, values) => {
-          let mArr = values, basicPurchaseDecimal='', basicCommodityDecimal='', basicWholesaleDecimal='', basicLowDecimal=''
+          let mArr = values, basicPurchaseDecimal='', basicCommodityDecimal='', basicWholesaleDecimal='', basicLowDecimal='', basicInitialCostPrice=''
           for (let i = 0; i < mArr.length; i++) {
             let mInfo = mArr[i]
             if(i===0) {
@@ -1293,6 +1306,7 @@
               basicCommodityDecimal = mInfo.commodityDecimal
               basicWholesaleDecimal = mInfo.wholesaleDecimal
               basicLowDecimal = mInfo.lowDecimal
+              basicInitialCostPrice = mInfo.initialCostPrice
             } else {
               //副单位进行换算
               mInfo.commodityUnit = otherUnit
@@ -1300,12 +1314,14 @@
               if(basicCommodityDecimal) { mInfo.commodityDecimal = (basicCommodityDecimal*ratio).toFixed(2)}
               if(basicWholesaleDecimal) { mInfo.wholesaleDecimal = (basicWholesaleDecimal*ratio).toFixed(2)}
               if(basicLowDecimal) { mInfo.lowDecimal = (basicLowDecimal*ratio).toFixed(2)}
+              if(basicInitialCostPrice) { mInfo.initialCostPrice = (basicInitialCostPrice*ratio).toFixed(2)}
               if(otherUnitTwo && i===2) {
                 mInfo.commodityUnit = otherUnitTwo
                 if(basicPurchaseDecimal) { mInfo.purchaseDecimal = (basicPurchaseDecimal*ratioTwo).toFixed(2)}
                 if(basicCommodityDecimal) { mInfo.commodityDecimal = (basicCommodityDecimal*ratioTwo).toFixed(2)}
                 if(basicWholesaleDecimal) { mInfo.wholesaleDecimal = (basicWholesaleDecimal*ratioTwo).toFixed(2)}
                 if(basicLowDecimal) { mInfo.lowDecimal = (basicLowDecimal*ratioTwo).toFixed(2)}
+                if(basicInitialCostPrice) { mInfo.initialCostPrice = (basicInitialCostPrice*ratioTwo).toFixed(2)}
               }
               if(otherUnitThree && i===3) {
                 mInfo.commodityUnit = otherUnitThree
@@ -1313,6 +1329,7 @@
                 if(basicCommodityDecimal) { mInfo.commodityDecimal = (basicCommodityDecimal*ratioThree).toFixed(2)}
                 if(basicWholesaleDecimal) { mInfo.wholesaleDecimal = (basicWholesaleDecimal*ratioThree).toFixed(2)}
                 if(basicLowDecimal) { mInfo.lowDecimal = (basicLowDecimal*ratioThree).toFixed(2)}
+                if(basicInitialCostPrice) { mInfo.initialCostPrice = (basicInitialCostPrice*ratioThree).toFixed(2)}
               }
             }
           }

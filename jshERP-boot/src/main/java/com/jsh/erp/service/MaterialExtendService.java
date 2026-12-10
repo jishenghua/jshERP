@@ -158,6 +158,9 @@ public class MaterialExtendService {
                 if (StringUtils.isNotEmpty(tempInsertedJson.getString("lowDecimal"))) {
                     materialExtend.setLowDecimal(tempInsertedJson.getBigDecimal("lowDecimal"));
                 }
+                if (StringUtils.isNotEmpty(tempInsertedJson.getString("initialCostPrice"))) {
+                    materialExtend.setInitialCostPrice(tempInsertedJson.getBigDecimal("initialCostPrice"));
+                }
                 this.insertMaterialExtend(materialExtend);
             }
         }
@@ -192,6 +195,9 @@ public class MaterialExtendService {
                 }
                 if (StringUtils.isNotEmpty(tempUpdatedJson.getString("lowDecimal"))) {
                     materialExtend.setLowDecimal(tempUpdatedJson.getBigDecimal("lowDecimal"));
+                }
+                if (StringUtils.isNotEmpty(tempUpdatedJson.getString("initialCostPrice"))) {
+                    materialExtend.setInitialCostPrice(tempUpdatedJson.getBigDecimal("initialCostPrice"));
                 }
                 this.updateMaterialExtend(materialExtend);
                 //如果金额为空，此处单独置空

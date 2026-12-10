@@ -507,7 +507,7 @@ public class MaterialService {
             otherField = mpList;
         }
         String nameStr = "名称*,规格,型号,颜色,品牌,类别,基础重量(kg),保质期(天),基本单位*,副单位,基本条码*,副条码,比例,多属性," +
-                "采购价,零售价,销售价,最低售价,状态*,序列号,批号,仓位货架,制造商," + otherField + ",备注";
+                "采购价,零售价,销售价,最低售价,期初成本价,状态*,序列号,批号,仓位货架,制造商," + otherField + ",备注";
         List<String> nameList = StringUtil.strToStringList(nameStr);
         //仓库列表
         List<Depot> depotList = depotService.getAllList();
@@ -547,17 +547,18 @@ public class MaterialService {
                 objs[15] = m.getCommodityDecimal() == null ? "" : m.getCommodityDecimal().setScale(3, BigDecimal.ROUND_HALF_UP);
                 objs[16] = m.getWholesaleDecimal() == null ? "" : m.getWholesaleDecimal().setScale(3, BigDecimal.ROUND_HALF_UP);
                 objs[17] = m.getLowDecimal() == null ? "" : m.getLowDecimal().setScale(3, BigDecimal.ROUND_HALF_UP);
-                objs[18] = m.getEnabled() ? "1" : "0";
-                objs[19] = m.getEnableSerialNumber();
-                objs[20] = m.getEnableBatchNumber();
-                objs[21] = m.getPosition();
-                objs[22] = m.getMfrs();
-                objs[23] = m.getOtherField1();
-                objs[24] = m.getOtherField2();
-                objs[25] = m.getOtherField3();
-                objs[26] = m.getRemark();
+                objs[18] = m.getInitialCostPrice() == null ? "" : m.getInitialCostPrice().setScale(3, BigDecimal.ROUND_HALF_UP);
+                objs[19] = m.getEnabled() ? "1" : "0";
+                objs[20] = m.getEnableSerialNumber();
+                objs[21] = m.getEnableBatchNumber();
+                objs[22] = m.getPosition();
+                objs[23] = m.getMfrs();
+                objs[24] = m.getOtherField1();
+                objs[25] = m.getOtherField2();
+                objs[26] = m.getOtherField3();
+                objs[27] = m.getRemark();
                 //仓库期初库存
-                int i = 27;
+                int i = 28;
                 for(Depot depot: depotList) {
                     BigDecimal number = misMap.get(m.getId() + "_" + depot.getId());
                     objs[i] = number == null ? BigDecimal.ZERO : number.setScale(2, BigDecimal.ROUND_HALF_UP);
@@ -670,15 +671,16 @@ public class MaterialService {
                 String commodityDecimal = ExcelUtils.getContent(src, i, 15); //零售价
                 String wholesaleDecimal = ExcelUtils.getContent(src, i, 16); //销售价
                 String lowDecimal = ExcelUtils.getContent(src, i, 17); //最低售价
-                String enabled = ExcelUtils.getContent(src, i, 18); //状态
-                String enableSerialNumber = ExcelUtils.getContent(src, i, 19); //序列号
-                String enableBatchNumber = ExcelUtils.getContent(src, i, 20); //批号
-                String position = ExcelUtils.getContent(src, i, 21); //仓位货架
-                String mfrs = ExcelUtils.getContent(src, i, 22); //制造商
-                String otherField1 = ExcelUtils.getContent(src, i, 23); //自定义1
-                String otherField2 = ExcelUtils.getContent(src, i, 24); //自定义2
-                String otherField3 = ExcelUtils.getContent(src, i, 25); //自定义3
-                String remark = ExcelUtils.getContent(src, i, 26); //备注
+                String initialCostPrice = ExcelUtils.getContent(src, i, 18); //期初成本价
+                String enabled = ExcelUtils.getContent(src, i, 19); //状态
+                String enableSerialNumber = ExcelUtils.getContent(src, i, 20); //序列号
+                String enableBatchNumber = ExcelUtils.getContent(src, i, 21); //批号
+                String position = ExcelUtils.getContent(src, i, 22); //仓位货架
+                String mfrs = ExcelUtils.getContent(src, i, 23); //制造商
+                String otherField1 = ExcelUtils.getContent(src, i, 24); //自定义1
+                String otherField2 = ExcelUtils.getContent(src, i, 25); //自定义2
+                String otherField3 = ExcelUtils.getContent(src, i, 26); //自定义3
+                String remark = ExcelUtils.getContent(src, i, 27); //备注
                 m.setPosition(StringUtil.isNotEmpty(position)?position:null);
                 m.setMfrs(StringUtil.isNotEmpty(mfrs)?mfrs:null);
                 m.setOtherField1(StringUtil.isNotEmpty(otherField1)?otherField1:null);
@@ -718,6 +720,7 @@ public class MaterialService {
                 basicObj.put("commodityDecimal", commodityDecimal);
                 basicObj.put("wholesaleDecimal", wholesaleDecimal);
                 basicObj.put("lowDecimal", lowDecimal);
+                basicObj.put("initialCostPrice", initialCostPrice);
                 materialExObj.put("basic", basicObj);
                 if(StringUtil.isNotEmpty(manyUnit) && StringUtil.isNotEmpty(ratio)){ //多单位
                     //校验比例是否是数字（含小数）
