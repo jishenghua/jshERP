@@ -11,6 +11,7 @@
     <result column="commodity_decimal" jdbcType="DECIMAL" property="commodityDecimal" />
     <result column="wholesale_decimal" jdbcType="DECIMAL" property="wholesaleDecimal" />
     <result column="low_decimal" jdbcType="DECIMAL" property="lowDecimal" />
+    <result column="initial_cost_price" jdbcType="DECIMAL" property="initialCostPrice" />
     <result column="default_flag" jdbcType="VARCHAR" property="defaultFlag" />
     <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
     <result column="create_serial" jdbcType="VARCHAR" property="createSerial" />
@@ -79,8 +80,8 @@
   </sql>
   <sql id="Base_Column_List">
     id, material_id, bar_code, commodity_unit, sku, purchase_decimal, commodity_decimal, 
-    wholesale_decimal, low_decimal, default_flag, create_time, create_serial, update_serial, 
-    update_time, tenant_id, delete_Flag
+    wholesale_decimal, low_decimal, initial_cost_price, default_flag, create_time, create_serial, 
+    update_serial, update_time, tenant_id, delete_Flag
   </sql>
   <select id="selectByExample" parameterType="com.jsh.erp.datasource.entities.MaterialExtendExample" resultMap="BaseResultMap">
     select
@@ -116,15 +117,15 @@
     insert into jsh_material_extend (id, material_id, bar_code, 
       commodity_unit, sku, purchase_decimal, 
       commodity_decimal, wholesale_decimal, low_decimal, 
-      default_flag, create_time, create_serial, 
-      update_serial, update_time, tenant_id, 
-      delete_Flag)
+      initial_cost_price, default_flag, create_time, 
+      create_serial, update_serial, update_time, 
+      tenant_id, delete_Flag)
     values (#{id,jdbcType=BIGINT}, #{materialId,jdbcType=BIGINT}, #{barCode,jdbcType=VARCHAR}, 
       #{commodityUnit,jdbcType=VARCHAR}, #{sku,jdbcType=VARCHAR}, #{purchaseDecimal,jdbcType=DECIMAL}, 
       #{commodityDecimal,jdbcType=DECIMAL}, #{wholesaleDecimal,jdbcType=DECIMAL}, #{lowDecimal,jdbcType=DECIMAL}, 
-      #{defaultFlag,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createSerial,jdbcType=VARCHAR}, 
-      #{updateSerial,jdbcType=VARCHAR}, #{updateTime,jdbcType=BIGINT}, #{tenantId,jdbcType=BIGINT}, 
-      #{deleteFlag,jdbcType=VARCHAR})
+      #{initialCostPrice,jdbcType=DECIMAL}, #{defaultFlag,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{createSerial,jdbcType=VARCHAR}, #{updateSerial,jdbcType=VARCHAR}, #{updateTime,jdbcType=BIGINT}, 
+      #{tenantId,jdbcType=BIGINT}, #{deleteFlag,jdbcType=VARCHAR})
   </insert>
   <insert id="insertSelective" parameterType="com.jsh.erp.datasource.entities.MaterialExtend">
     insert into jsh_material_extend
@@ -155,6 +156,9 @@
       </if>
       <if test="lowDecimal != null">
         low_decimal,
+      </if>
+      <if test="initialCostPrice != null">
+        initial_cost_price,
       </if>
       <if test="defaultFlag != null">
         default_flag,
@@ -205,6 +209,9 @@
       </if>
       <if test="lowDecimal != null">
         #{lowDecimal,jdbcType=DECIMAL},
+      </if>
+      <if test="initialCostPrice != null">
+        #{initialCostPrice,jdbcType=DECIMAL},
       </if>
       <if test="defaultFlag != null">
         #{defaultFlag,jdbcType=VARCHAR},
@@ -265,6 +272,9 @@
       <if test="record.lowDecimal != null">
         low_decimal = #{record.lowDecimal,jdbcType=DECIMAL},
       </if>
+      <if test="record.initialCostPrice != null">
+        initial_cost_price = #{record.initialCostPrice,jdbcType=DECIMAL},
+      </if>
       <if test="record.defaultFlag != null">
         default_flag = #{record.defaultFlag,jdbcType=VARCHAR},
       </if>
@@ -302,6 +312,7 @@
       commodity_decimal = #{record.commodityDecimal,jdbcType=DECIMAL},
       wholesale_decimal = #{record.wholesaleDecimal,jdbcType=DECIMAL},
       low_decimal = #{record.lowDecimal,jdbcType=DECIMAL},
+      initial_cost_price = #{record.initialCostPrice,jdbcType=DECIMAL},
       default_flag = #{record.defaultFlag,jdbcType=VARCHAR},
       create_time = #{record.createTime,jdbcType=TIMESTAMP},
       create_serial = #{record.createSerial,jdbcType=VARCHAR},
@@ -340,6 +351,9 @@
       <if test="lowDecimal != null">
         low_decimal = #{lowDecimal,jdbcType=DECIMAL},
       </if>
+      <if test="initialCostPrice != null">
+        initial_cost_price = #{initialCostPrice,jdbcType=DECIMAL},
+      </if>
       <if test="defaultFlag != null">
         default_flag = #{defaultFlag,jdbcType=VARCHAR},
       </if>
@@ -374,6 +388,7 @@
       commodity_decimal = #{commodityDecimal,jdbcType=DECIMAL},
       wholesale_decimal = #{wholesaleDecimal,jdbcType=DECIMAL},
       low_decimal = #{lowDecimal,jdbcType=DECIMAL},
+      initial_cost_price = #{initialCostPrice,jdbcType=DECIMAL},
       default_flag = #{defaultFlag,jdbcType=VARCHAR},
       create_time = #{createTime,jdbcType=TIMESTAMP},
       create_serial = #{createSerial,jdbcType=VARCHAR},

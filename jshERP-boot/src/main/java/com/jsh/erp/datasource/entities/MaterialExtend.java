@@ -22,6 +22,8 @@ public class MaterialExtend {
 
     private BigDecimal lowDecimal;
 
+    private BigDecimal initialCostPrice;
+
     private String defaultFlag;
 
     private Date createTime;
@@ -106,6 +108,14 @@ public class MaterialExtend {
 
     public void setLowDecimal(BigDecimal lowDecimal) {
         this.lowDecimal = lowDecimal;
+    }
+
+    public BigDecimal getInitialCostPrice() {
+        return initialCostPrice;
+    }
+
+    public void setInitialCostPrice(BigDecimal initialCostPrice) {
+        this.initialCostPrice = initialCostPrice;
     }
 
     public String getDefaultFlag() {

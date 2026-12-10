@@ -676,6 +676,66 @@ public class MaterialExtendExample {
             return (Criteria) this;
         }
 
+        public Criteria andInitialCostPriceIsNull() {
+            addCriterion("initial_cost_price is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andInitialCostPriceIsNotNull() {
+            addCriterion("initial_cost_price is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andInitialCostPriceEqualTo(BigDecimal value) {
+            addCriterion("initial_cost_price =", value, "initialCostPrice");
+            return (Criteria) this;
+        }
+
+        public Criteria andInitialCostPriceNotEqualTo(BigDecimal value) {
+            addCriterion("initial_cost_price <>", value, "initialCostPrice");
+            return (Criteria) this;
+        }
+
+        public Criteria andInitialCostPriceGreaterThan(BigDecimal value) {
+            addCriterion("initial_cost_price >", value, "initialCostPrice");
+            return (Criteria) this;
+        }
+
+        public Criteria andInitialCostPriceGreaterThanOrEqualTo(BigDecimal value) {
+            addCriterion("initial_cost_price >=", value, "initialCostPrice");
+            return (Criteria) this;
+        }
+
+        public Criteria andInitialCostPriceLessThan(BigDecimal value) {
+            addCriterion("initial_cost_price <", value, "initialCostPrice");
+            return (Criteria) this;
+        }
+
+        public Criteria andInitialCostPriceLessThanOrEqualTo(BigDecimal value) {
+            addCriterion("initial_cost_price <=", value, "initialCostPrice");
+            return (Criteria) this;
+        }
+
+        public Criteria andInitialCostPriceIn(List<BigDecimal> values) {
+            addCriterion("initial_cost_price in", values, "initialCostPrice");
+            return (Criteria) this;
+        }
+
+        public Criteria andInitialCostPriceNotIn(List<BigDecimal> values) {
+            addCriterion("initial_cost_price not in", values, "initialCostPrice");
+            return (Criteria) this;
+        }
+
+        public Criteria andInitialCostPriceBetween(BigDecimal value1, BigDecimal value2) {
+            addCriterion("initial_cost_price between", value1, value2, "initialCostPrice");
+            return (Criteria) this;
+        }
+
+        public Criteria andInitialCostPriceNotBetween(BigDecimal value1, BigDecimal value2) {
+            addCriterion("initial_cost_price not between", value1, value2, "initialCostPrice");
+            return (Criteria) this;
+        }
+
         public Criteria andDefaultFlagIsNull() {
             addCriterion("default_flag is null");
             return (Criteria) this;

@@ -1864,3 +1864,10 @@ insert into jsh_platform_config(platform_key, platform_key_info, platform_value)
 -- --------------------------------------------------------
 alter table jsh_depot_item change sn_list sn_list varchar(12500) DEFAULT NULL COMMENT '序列号列表';
 alter table jsh_serial_number change serial_number serial_number varchar(600) DEFAULT NULL COMMENT '序列号';
+
+-- --------------------------------------------------------
+-- 时间 2026年12月10日
+-- by jishenghua
+-- 给商品扩展表加上期初成本价字段
+-- --------------------------------------------------------
+alter table jsh_material_extend add initial_cost_price decimal(24,6) DEFAULT NULL COMMENT '期初成本价' after low_decimal;
