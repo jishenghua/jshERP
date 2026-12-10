@@ -1206,11 +1206,11 @@ public class DepotItemService {
         //查出期初总库存
         BigDecimal currentNumber = materialMapperEx.getInitialStockWithMaterialId(mId);
         currentNumber = currentNumber!=null?currentNumber:BigDecimal.ZERO;
-        //查询期初采购价
+        //查询期初成本价
         BigDecimal initialUnitPrice = BigDecimal.ZERO;
         MaterialExtend materialExtend = materialExtendService.getDefaultInfoByMId(mId);
         if(materialExtend!=null) {
-            initialUnitPrice = materialExtend.getPurchaseDecimal();
+            initialUnitPrice = materialExtend.getInitialCostPrice();
         }
         BigDecimal currentUnitPrice = initialUnitPrice!=null?initialUnitPrice:BigDecimal.ZERO;
         //重新计算期初总金额
@@ -1243,11 +1243,11 @@ public class DepotItemService {
         //查出期初总库存
         BigDecimal currentNumber = materialMapperEx.getInitialStockWithMaterialId(mId);
         currentNumber = currentNumber!=null?currentNumber:BigDecimal.ZERO;
-        //查询期初采购价
+        //查询期初成本价
         BigDecimal initialUnitPrice = BigDecimal.ZERO;
         MaterialExtend materialExtend = materialExtendService.getDefaultInfoByMId(mId);
         if(materialExtend!=null) {
-            initialUnitPrice = materialExtend.getPurchaseDecimal();
+            initialUnitPrice = materialExtend.getInitialCostPrice();
         }
         BigDecimal currentUnitPrice = initialUnitPrice!=null?initialUnitPrice:BigDecimal.ZERO;
         //重新计算期初总金额
