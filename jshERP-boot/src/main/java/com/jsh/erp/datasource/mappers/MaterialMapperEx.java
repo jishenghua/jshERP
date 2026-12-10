@@ -170,4 +170,7 @@ public interface MaterialMapperEx {
     List<MaterialDepotStock> getMaterialDepotStock(
             @Param("depotIdArray") Long[] depotIdArray,
             @Param("mId") Long mId);
+
+    BigDecimal getInitialStockWithMaterialId(
+            @Param("materialId") Long materialId);
 }

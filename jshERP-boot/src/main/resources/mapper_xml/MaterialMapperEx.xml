@@ -853,4 +853,11 @@
         </if>
     </select>
 
+    <select id="getInitialStockWithMaterialId" resultType="java.math.BigDecimal">
+        select ifnull(sum(mis.number),0) number
+        from jsh_material_initial_stock mis
+        where material_id = #{materialId}
+        group by mis.material_id
+    </select>
+
 </mapper>

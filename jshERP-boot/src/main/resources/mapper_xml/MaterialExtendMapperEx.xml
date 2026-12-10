@@ -82,4 +82,11 @@
         where material_id=#{materialId} and default_flag='1'
         and ifnull(delete_Flag,'0') !='1'
     </select>
+
+    <select id="getDefaultInfoByMId" resultType="com.jsh.erp.datasource.entities.MaterialExtend">
+        select * from jsh_material_extend
+        where material_id= #{mId} and default_flag='1'
+        and delete_Flag ='0'
+        limit 1
+    </select>
 </mapper>

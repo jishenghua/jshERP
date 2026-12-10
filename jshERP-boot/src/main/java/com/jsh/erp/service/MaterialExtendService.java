@@ -38,7 +38,7 @@ public class MaterialExtendService {
     private UserService userService;
     @Resource
     private RedisService redisService;
-    
+
     public MaterialExtend getMaterialExtend(long id)throws Exception {
         MaterialExtend result=null;
         try{
@@ -419,5 +419,9 @@ public class MaterialExtendService {
             }
         }
         return 0;
+    }
+
+    public MaterialExtend getDefaultInfoByMId(Long mId) {
+        return materialExtendMapperEx.getDefaultInfoByMId(mId);
     }
 }

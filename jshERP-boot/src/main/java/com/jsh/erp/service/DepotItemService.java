@@ -53,6 +53,8 @@ public class DepotItemService {
     @Resource
     private DepotHeadMapper depotHeadMapper;
     @Resource
+    private MaterialMapperEx materialMapperEx;
+    @Resource
     private SerialNumberService serialNumberService;
     @Resource
     private UserService userService;
@@ -1171,7 +1173,7 @@ public class DepotItemService {
                 null, null, null, null, depotItem.getMaterialId(), null, null);
         Collections.reverse(itemList); //倒序之后变成按时间从前往后排序
         // 只关心最终成本价，回调传 null
-        BigDecimal currentUnitPrice = calculateCurrentUnitPrice(itemList, unitInfo, null);
+        BigDecimal currentUnitPrice = calculateCurrentUnitPrice(itemList, unitInfo, depotItem.getMaterialId(), null);
         //更新实时库存中的当前单价
         materialCurrentStockMapperEx.updateUnitPriceByMId(currentUnitPrice, depotItem.getMaterialId());
     }
@@ -1189,7 +1191,7 @@ public class DepotItemService {
         Unit unitInfo = materialService.findUnit(mId);
         Collections.reverse(itemList); //倒序之后变成按时间从前往后排序
         // 每处理一条明细，就把当前成本价回调出去，由调用方决定怎么用
-        BigDecimal finalUnitPrice = calculateCurrentUnitPrice(itemList, unitInfo, (item, currentUnitPrice) -> {
+        BigDecimal finalUnitPrice = calculateCurrentUnitPrice(itemList, unitInfo, mId, (item, currentUnitPrice) -> {
             DepotItemVo4DetailWithCurrentUnitPrice currentUnitPirceItem = new DepotItemVo4DetailWithCurrentUnitPrice();
             // 将原 item 的其它字段拷贝到新对象
             BeanUtils.copyProperties(item, currentUnitPirceItem);
@@ -1198,6 +1200,31 @@ public class DepotItemService {
             result.add(currentUnitPirceItem);
         });
         Collections.reverse(result); //再次倒序
+        //加上期初信息
+        DepotItemVo4DetailWithCurrentUnitPrice initialItem = new DepotItemVo4DetailWithCurrentUnitPrice();
+        BigDecimal currentAllPrice = BigDecimal.ZERO;
+        //查出期初总库存
+        BigDecimal currentNumber = materialMapperEx.getInitialStockWithMaterialId(mId);
+        currentNumber = currentNumber!=null?currentNumber:BigDecimal.ZERO;
+        //查询期初采购价
+        BigDecimal initialUnitPrice = BigDecimal.ZERO;
+        MaterialExtend materialExtend = materialExtendService.getDefaultInfoByMId(mId);
+        if(materialExtend!=null) {
+            initialUnitPrice = materialExtend.getPurchaseDecimal();
+        }
+        BigDecimal currentUnitPrice = initialUnitPrice!=null?initialUnitPrice:BigDecimal.ZERO;
+        //重新计算期初总金额
+        currentAllPrice = currentAllPrice.add(currentNumber.multiply(currentUnitPrice));
+        Material material = materialService.getMaterial(mId);
+        initialItem.setType("其它");
+        initialItem.setSubType("期初");
+        initialItem.setBarCode(materialExtend!=null?materialExtend.getBarCode():"");
+        initialItem.setMaterialName(material!=null?material.getName():"");
+        initialItem.setBnum(currentNumber);
+        initialItem.setUnitPrice(currentUnitPrice);
+        initialItem.setAllPrice(currentAllPrice);
+        initialItem.setCurrentUnitPrice(currentUnitPrice);
+        result.add(initialItem);
         return result;
     }
 
@@ -1210,19 +1237,27 @@ public class DepotItemService {
      *                  不需要逐条处理时传 null
      * @return 最终的成本单价
      */
-    private BigDecimal calculateCurrentUnitPrice(List<DepotItemVo4DetailByTypeAndMId> itemList,
-                                                 Unit unitInfo, BiConsumer<DepotItemVo4DetailByTypeAndMId, BigDecimal> consumer) {
-        BigDecimal currentNumber = BigDecimal.ZERO;
-        BigDecimal currentUnitPrice = BigDecimal.ZERO;
+    private BigDecimal calculateCurrentUnitPrice(List<DepotItemVo4DetailByTypeAndMId> itemList, Unit unitInfo, Long mId,
+                                                 BiConsumer<DepotItemVo4DetailByTypeAndMId, BigDecimal> consumer) {
         BigDecimal currentAllPrice = BigDecimal.ZERO;
-
+        //查出期初总库存
+        BigDecimal currentNumber = materialMapperEx.getInitialStockWithMaterialId(mId);
+        currentNumber = currentNumber!=null?currentNumber:BigDecimal.ZERO;
+        //查询期初采购价
+        BigDecimal initialUnitPrice = BigDecimal.ZERO;
+        MaterialExtend materialExtend = materialExtendService.getDefaultInfoByMId(mId);
+        if(materialExtend!=null) {
+            initialUnitPrice = materialExtend.getPurchaseDecimal();
+        }
+        BigDecimal currentUnitPrice = initialUnitPrice!=null?initialUnitPrice:BigDecimal.ZERO;
+        //重新计算期初总金额
+        currentAllPrice = currentAllPrice.add(currentNumber.multiply(currentUnitPrice));
         for (DepotItemVo4DetailByTypeAndMId item : itemList) {
             BigDecimal basicNumber = item.getBnum() != null ? item.getBnum() : BigDecimal.ZERO;
             //数量*单价  另外计算新的成本价
             BigDecimal allPrice = unitService.parseAllPriceByUnit(
                     item.getAllPrice() != null ? item.getAllPrice() : BigDecimal.ZERO,
                     unitInfo, item.getMaterialUnit());
-
             if (basicNumber.compareTo(BigDecimal.ZERO) != 0 && allPrice.compareTo(BigDecimal.ZERO) != 0) {
                 //入库
                 if (BusinessConstants.DEPOTHEAD_TYPE_IN.equals(item.getType())) {
@@ -1259,6 +1294,16 @@ public class DepotItemService {
                         //数量*当前的成本单价
                         currentNumber = currentNumber.add(basicNumber);
                         currentAllPrice = currentAllPrice.add(basicNumber.multiply(currentUnitPrice));
+                        //成本价为0的时候，当前数量不能为负数（防止第一个单子是销售出库的情况）
+                        if(currentUnitPrice.compareTo(BigDecimal.ZERO)==0 && currentNumber.compareTo(BigDecimal.ZERO)<0) {
+                            //此时当前数量修正为0
+                            currentNumber = BigDecimal.ZERO;
+                        }
+                    }
+                    //当前数量为0的时候，把当前的成本单价等于0，等于这个商品从头第一次开始
+                    if(currentNumber.compareTo(BigDecimal.ZERO) == 0) {
+                        currentUnitPrice = BigDecimal.ZERO;
+                        currentAllPrice = BigDecimal.ZERO;
                     }
                 }
                 //特殊情况：1-组装单 2-拆卸单 3-盘点复盘
@@ -1275,7 +1320,6 @@ public class DepotItemService {
                     currentUnitPrice = BigDecimal.ZERO;
                 }
             }
-
             // 逐条回调（如果需要）
             if (consumer != null) {
                 consumer.accept(item, currentUnitPrice);
