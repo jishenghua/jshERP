@@ -1684,7 +1684,7 @@ public class DepotItemService {
                 objs[6] = item.getUnitPrice();
                 objs[7] = item.getAllPrice();
                 objs[8] = item.getCurrentUnitPrice();
-                objs[9] = Tools.getCenternTime(item.getOtime());
+                objs[9] = item.getOtime()!=null?Tools.getCenternTime(item.getOtime()):"";
                 objects.add(objs);
             }
         }
