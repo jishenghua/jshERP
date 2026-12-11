@@ -189,6 +189,8 @@ public class MaterialService {
                     }
                 }
             }
+            //更新成本价
+            batchSetMaterialCurrentUnitPrice(mId.toString());
             logService.insertLog("商品",
                     new StringBuffer(BusinessConstants.LOG_OPERATION_TYPE_ADD).append(m.getName()).toString(), request);
             return 1;
@@ -244,6 +246,8 @@ public class MaterialService {
                     }
                 }
             }
+            //更新成本价
+            batchSetMaterialCurrentUnitPrice(material.getId().toString());
             logService.insertLog("商品",
                     new StringBuffer(BusinessConstants.LOG_OPERATION_TYPE_EDIT).append(material.getName()).toString(), request);
             return 1;
