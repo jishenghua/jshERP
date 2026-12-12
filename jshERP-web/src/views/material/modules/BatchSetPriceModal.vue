@@ -74,6 +74,8 @@
           this.title = '销售价-批量设置'
         } else if(type === 'low') {
           this.title = '最低售价-批量设置'
+        } else if(type === 'initialCost') {
+          this.title = '期初成本价-批量设置'
         }
         this.edit({});
       },
