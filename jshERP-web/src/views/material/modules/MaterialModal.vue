@@ -229,7 +229,7 @@
                   <a-button style="margin-left: 8px" @click="batchSetPrice('commodity')">零售价-批量</a-button>
                   <a-button style="margin-left: 8px" @click="batchSetPrice('wholesale')">销售价-批量</a-button>
                   <a-button style="margin-left: 8px" @click="batchSetPrice('low')">最低售价-批量</a-button>
-                  <a-button style="margin-left: 8px" @click="batchSetPrice('initialCost')">最低售价-批量</a-button>
+                  <a-button style="margin-left: 8px" @click="batchSetPrice('initialCost')">期初成本价-批量</a-button>
                 </template>
               </j-editable-table>
               <!-- 表单区域 -->
