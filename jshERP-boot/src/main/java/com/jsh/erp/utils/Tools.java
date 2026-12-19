@@ -209,7 +209,7 @@ public class Tools {
     public static boolean checkStrIsNum(String checkStr) {
         if (checkStr == null || checkStr.length() == 0)
             return false;
-        return Pattern.compile("^[0-9]*.{1}[0-9]*$").matcher(checkStr).matches();
+        return Pattern.compile("^[0-9]+$").matcher(checkStr).matches();
 //		 return Pattern.compile("：^[0-9]+(.[0-9])*$").matcher(checkStr).matches();
     }
 
