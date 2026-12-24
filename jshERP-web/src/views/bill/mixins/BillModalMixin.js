@@ -796,7 +796,7 @@ export const BillModalMixin = {
       }
       if(info.enableSerialNumber === "1") {
         //如果开启出入库管理，并且类型等于采购、采购退货、销售、销售退货，则跳过
-        if(this.inOutManageFlag && (this.prefixNo === 'CGRK' || this.prefixNo === 'CGTH' || this.prefixNo === 'XSCK' || this.prefixNo === 'XSTH')) {
+        if(this.transferParam.inOutManageFlag && (this.prefixNo === 'CGRK' || this.prefixNo === 'CGTH' || this.prefixNo === 'XSCK' || this.prefixNo === 'XSTH')) {
           //跳过
         } else {
           this.changeFormTypes(this.materialTable.columns, 'snList', 1)
@@ -804,7 +804,7 @@ export const BillModalMixin = {
       }
       if(info.enableBatchNumber === "1") {
         //如果开启出入库管理，并且类型等于采购、采购退货、销售、销售退货，则跳过
-        if(this.inOutManageFlag && (this.prefixNo === 'CGRK' || this.prefixNo === 'CGTH' || this.prefixNo === 'XSCK' || this.prefixNo === 'XSTH')) {
+        if(this.transferParam.inOutManageFlag && (this.prefixNo === 'CGRK' || this.prefixNo === 'CGTH' || this.prefixNo === 'XSCK' || this.prefixNo === 'XSTH')) {
           //跳过
         } else {
           this.changeFormTypes(this.materialTable.columns, 'batchNumber', 1)

@@ -873,6 +873,7 @@ export const BillListMixin = {
             if (res.code === 200) {
               let deposit = info.changeAmount - info.finishDeposit
               let transferParam = {
+                inOutManageFlag: this.inOutManageFlag,
                 list: res.data.rows,
                 number: info.number,
                 organId: info.organId,
