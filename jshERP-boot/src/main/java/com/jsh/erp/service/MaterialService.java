@@ -81,6 +81,7 @@ public class MaterialService {
     private String fileExportTmp;
 
     private static final Integer EXPORT_LIMIT = 10000;
+    private static final int FIRST_DEPOT_COLUMN = 28;
 
     public Material getMaterial(long id)throws Exception {
         Material result=null;
@@ -562,7 +563,7 @@ public class MaterialService {
                 objs[26] = m.getOtherField3();
                 objs[27] = m.getRemark();
                 //仓库期初库存
-                int i = 28;
+                int i = FIRST_DEPOT_COLUMN;
                 for(Depot depot: depotList) {
                     BigDecimal number = misMap.get(m.getId() + "_" + depot.getId());
                     objs[i] = number == null ? BigDecimal.ZERO : number.setScale(2, BigDecimal.ROUND_HALF_UP);
@@ -926,8 +927,8 @@ public class MaterialService {
      */
     private Map<Long, BigDecimal> getStockMapCache(Sheet src, int depotCount, Map<String, Long> depotMap, int i) throws Exception {
         Map<Long, BigDecimal> stockMap = new HashMap<>();
-        for(int j = 1; j<= depotCount; j++) {
-            int col = 26 + j;
+        for(int j = 0; j < depotCount; j++) {
+            int col = FIRST_DEPOT_COLUMN + j;
             if(col < src.getColumns()){
                 String depotName = ExcelUtils.getContent(src, 1, col); //获取仓库名称
                 if(StringUtil.isNotEmpty(depotName)) {
