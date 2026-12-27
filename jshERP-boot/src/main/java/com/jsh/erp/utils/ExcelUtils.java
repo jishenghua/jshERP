@@ -208,23 +208,25 @@ public class ExcelUtils {
 	 * @return
 	 */
 	public static int getRightRows(Sheet src) {
-		int rsRows = src.getRows(); //行数
-		int rsCols = src.getColumns(); //列数
-		int nullCellNum;
-		int rightRows = rsRows;
-		for (int i = 1; i < rsRows; i++) { //统计行中为空的单元格数
-			nullCellNum = 0;
-			for (int j = 0; j < rsCols; j++) {
-				String val = src.getCell(j, i).getContents().trim();
-				if (StringUtils.isEmpty(val)) {
-					nullCellNum++;
+		return src.getRows() == 0 ? 0 : 1 + getNonEmptyRowIndices(src, 1).size();
+	}
+
+	/**
+	 * 从指定的行下标开始，按原顺序返回非空行的下标。
+	 */
+	public static List<Integer> getNonEmptyRowIndices(Sheet src, int startRow) {
+		List<Integer> rows = new ArrayList<>();
+		int rowCount = src.getRows();
+		int columnCount = src.getColumns();
+		for (int i = startRow; i < rowCount; i++) {
+			for (int j = 0; j < columnCount; j++) {
+				if (!StringUtils.isEmpty(src.getCell(j, i).getContents().trim())) {
+					rows.add(i);
+					break;
 				}
 			}
-			if (nullCellNum >= rsCols) { //如果nullCellNum大于或等于总的列数
-				rightRows--; //行数减一
-			}
 		}
-		return rightRows;
+		return rows;
 	}
 
 	public static void downloadExcel(File excelFile, String fileName, HttpServletResponse response) throws Exception{
