@@ -3,7 +3,7 @@
   <div ref="container">
     <a-modal
       :title="title"
-      :width="1600"
+      :width="1400"
       :visible="visible"
       :getContainer="() => $refs.container"
       :maskStyle="{'top':'93px','left':'154px'}"
