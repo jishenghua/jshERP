@@ -70,6 +70,7 @@ public class UserService {
             Long userId = this.getUserId(request);
             if(userId!=null) {
                 result = userMapper.selectByPrimaryKey(id);
+                result.setPassword(null);
             }
         }catch(Exception e){
             JshException.readFail(logger, e);
