@@ -24,6 +24,8 @@
         <a-button v-if="billType === '采购入库'" v-print="'#purchaseInPrint'">普通打印</a-button>
         <a-button v-if="billType === '采购退货出库'" v-print="'#purchaseBackPrint'">普通打印</a-button>
         <a-button v-if="billType === '销售订单'" v-print="'#saleOrderPrint'">普通打印</a-button>
+        <delivery-print-button v-if="billType === '销售出库' && visible && !loading && deliveryConfig && deliveryHead === model.id"
+          :key="model.id" :bill="model" :rows="dataSource" :company="deliveryConfig" />
         <a-button v-if="billType === '销售出库'" v-print="'#saleOutPrint'">普通打印</a-button>
         <a-button v-if="billType === '销售退货入库'" v-print="'#saleBackPrint'">普通打印</a-button>
         <a-button v-if="billType === '其它入库'" v-print="'#otherInPrint'">普通打印</a-button>
@@ -1196,6 +1198,7 @@
   export default {
     name: 'BillDetail',
     components: {
+      DeliveryPrintButton: () => import('@/plugins/delivery-print/DeliveryPrintButton'),
       BillPrintIframe,
       BillPrintProIframe,
       FinancialDetail,
@@ -1218,6 +1221,8 @@
         /* 原始反审核是否开启 */
         checkFlag: true,
         /* 是否显示打印按钮 */
+        deliveryHead: null,
+        deliveryConfig: null,
         isShowPrintBtn: true,
         tableWidth: {
           'width': '1700px'
@@ -1782,8 +1787,14 @@
         })
       },
       getSystemConfig() {
+        const activeBill = this.model
         getCurrentSystemConfig().then((res) => {
+          if (this.model !== activeBill) return
           if(res.code === 200 && res.data){
+            if (['0', '1'].includes(String(res.data.auditPrintFlag))) {
+              this.deliveryConfig = String(res.data.auditPrintFlag) === '1' &&
+                ['0', '9'].includes(String(this.model.status)) ? null : res.data
+            }
             this.purchaseBySaleFlag = res.data.purchaseBySaleFlag==='1'?true:false
             let multiBillType = res.data.multiBillType
             let multiLevelApprovalFlag = res.data.multiLevelApprovalFlag
@@ -1825,6 +1836,8 @@
             this.fileList = item.fileName
             this.visible = true
             this.modalStyle = 'top:20px;height: 95%;'
+            this.deliveryHead = null
+            this.deliveryConfig = null
             this.model = Object.assign({}, item)
             if (this.model.backAmount) {
               this.model.getAmount = (this.model.changeAmount + this.model.backAmount).toFixed(2)
@@ -1868,8 +1881,11 @@
       },
       requestSubTableData(record, type, url, params, success) {
         this.loading = true
+        const activeBill = this.model
         getAction(url, params).then(res => {
+          if (this.model !== activeBill) return
           if(res && res.code === 200){
+            this.deliveryHead = record.id
             this.dataSource = res.data.rows
             this.initSetting(record, type, this.dataSource)
             typeof success === 'function' ? success(res) : ''
